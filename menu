@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        // Dictionary where:
+        // Key = coffee name
+        // Value = list of ingredients or description
+        Dictionary<string, List<string>> coffeeMenu = new Dictionary<string, List<string>>();
+
+        bool running = true;
+
+        while (running)
+        {
+            // Menu display
+            Console.WriteLine("\n☕ Coffee Shop Menu");
+            Console.WriteLine("1. Populate Dictionary");
+            Console.WriteLine("2. Display Dictionary");
+            Console.WriteLine("3. Remove a Coffee");
+            Console.WriteLine("4. Add New Coffee");
+            Console.WriteLine("5. Add Value to Existing Coffee");
+            Console.WriteLine("6. Sort Coffees");
+            Console.WriteLine("7. Exit");
+            Console.Write("Choose an option: ");
+
+            // Read user choice
+            string choice = Console.ReadLine();
+
+            // Switch statement handles menu options
+            switch (choice)
+            {
+                // -------------------------------
+                // 1. Populate dictionary
+                // -------------------------------
+                case "1":
+                    coffeeMenu.Clear();
+
+                    coffeeMenu["Latte"] = new List<string> { "Espresso", "Steamed Milk" };
+                    coffeeMenu["Cappuccino"] = new List<string> { "Espresso", "Foamed Milk", "Milk Foam" };
+                    coffeeMenu["Americano"] = new List<string> { "Espresso", "Hot Water" };
+
+                    Console.WriteLine("Coffee menu populated!");
+                    break;
+
+                // -------------------------------
+                // 2. Display dictionary contents
+                // Using foreach (enumeration method)
+                // -------------------------------
+                case "2":
+                    Console.WriteLine("\n☕ Coffee Menu Contents:");
+
+                    foreach (KeyValuePair<string, List<string>> item in coffeeMenu)
+                    {
+                        Console.WriteLine($"Coffee: {item.Key}");
+
+                        foreach (string ingredient in item.Value)
+                        {
+                            Console.WriteLine("   - " + ingredient);
+                        }
+                    }
+                    break;
+
+                // -------------------------------
+                // 3. Remove a key
+                // -------------------------------
+                case "3":
+                    Console.Write("Enter coffee name to remove: ");
+                    string removeKey = Console.ReadLine();
+
+                    if (coffeeMenu.Remove(removeKey))
+                        Console.WriteLine("Coffee removed successfully!");
+                    else
+                        Console.WriteLine("Coffee not found.");
+                    break;
+
+                // -------------------------------
+                // 4. Add new key and value
+                // -------------------------------
+                case "4":
+                    Console.Write("Enter new coffee name: ");
+                    string newCoffee = Console.ReadLine();
+
+                    Console.Write("Enter ingredients separated by commas: ");
+                    string[] ingredients = Console.ReadLine().Split(',');
+
+                    coffeeMenu[newCoffee] = new List<string>(ingredients);
+
+                    Console.WriteLine("New coffee added!");
+                    break;
+
+                // -------------------------------
+                // 5. Add value to existing key
+                // -------------------------------
+                case "5":
+                    Console.Write("Enter coffee name to update: ");
+                    string existingCoffee = Console.ReadLine();
+
+                    if (coffeeMenu.ContainsKey(existingCoffee))
+                    {
+                        Console.Write("Enter new ingredient: ");
+                        string newIngredient = Console.ReadLine();
+
+                        coffeeMenu[existingCoffee].Add(newIngredient);
+
+                        Console.WriteLine("Ingredient added!");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Coffee not found.");
+                    }
+                    break;
+
+                // -------------------------------
+                // 6. Sort keys
+                // -------------------------------
+                case "6":
+                    Console.WriteLine("\n☕ Sorted Coffee Menu:");
+
+                    foreach (var item in coffeeMenu.OrderBy(c => c.Key))
+                    {
+                        Console.WriteLine($"Coffee: {item.Key}");
+
+                        foreach (string ingredient in item.Value)
+                        {
+                            Console.WriteLine("   - " + ingredient);
+                        }
+                    }
+                    break;
+
+                // -------------------------------
+                // 7. Exit program
+                // -------------------------------
+                case "7":
+                    running = false;
+                    Console.WriteLine("Goodbye! ☕");
+                    break;
+
+                // -------------------------------
+                // Invalid input
+                // -------------------------------
+                default:
+                    Console.WriteLine("Invalid option. Try again.");
+                    break;
+            }
+        }
+    }
+}
